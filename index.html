@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lucky Critters</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top,#1e293b,#0b1120);
+
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+    padding:25px;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+}
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:30px;
+
+}
+
+.logo{
+
+    font-size:42px;
+    font-weight:700;
+
+    background:linear-gradient(90deg,#38bdf8,#a855f7);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+}
+
+.stats{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.card-info{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:14px 20px;
+
+    border-radius:18px;
+
+    font-size:18px;
+
+    min-width:170px;
+}
+
+.board{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:28px;
+
+    padding:30px;
+
+    transition:.25s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.card:hover{
+
+    transform:translateY(-7px) scale(1.02);
+
+    border-color:#38bdf8;
+
+    box-shadow:
+    0 0 30px rgba(56,189,248,.3);
+
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+    135deg,
+    rgba(255,255,255,.06),
+    transparent
+    );
+
+}
+
+.emoji{
+
+    font-size:75px;
+
+    text-align:center;
+
+    position:relative;
+
+}
+
+.name{
+
+    text-align:center;
+
+    font-size:30px;
+
+    margin-top:10px;
+
+    font-weight:600;
+
+    position:relative;
+}
+
+.bet{
+
+    margin-top:22px;
+
+    position:relative;
+}
+
+.bet input{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:15px;
+
+    background:#0f172a;
+
+    color:white;
+
+    text-align:center;
+
+    font-size:18px;
+}
+
+.buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:35px;
+
+    flex-wrap:wrap;
+}
+
+button{
+
+    border:none;
+
+    padding:16px 28px;
+
+    border-radius:16px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+button:hover{
+
+    transform:scale(1.06);
+}
+
+.play{
+
+    background:linear-gradient(90deg,#2563eb,#38bdf8);
+
+    color:white;
+}
+
+.coin{
+
+    background:linear-gradient(90deg,#f59e0b,#facc15);
+
+    color:white;
+}
+
+.reset{
+
+    background:linear-gradient(90deg,#dc2626,#ef4444);
+
+    color:white;
+}
+
+.result{
+
+    margin-top:35px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    text-align:center;
+}
+
+.result h2{
+
+    margin-bottom:20px;
+
+    font-size:35px;
+}
+
+.dice{
+
+    font-size:75px;
+
+    margin:20px 0;
+
+    animation:pop .5s;
+}
+
+@keyframes pop{
+
+    0%{
+        transform:scale(.5);
+        opacity:0;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+.reward{
+
+    font-size:32px;
+
+    color:#22c55e;
+
+    font-weight:bold;
+}
+
+.try{
+
+    font-size:30px;
+
+    color:#f87171;
+
+    font-weight:bold;
+}
+
+.history{
+
+    margin-top:30px;
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:25px;
+
+    padding:25px;
+}
+
+.history h3{
+
+    margin-bottom:15px;
+
+    color:#38bdf8;
+}
+
+.history-item{
+
+    padding:12px;
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+/* MINI GAME */
+
+.coin-game{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.92);
+
+    z-index:999;
+
+    display:none;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.coin-title{
+
+    font-size:50px;
+
+    font-weight:bold;
+
+    margin-bottom:20px;
+
+    color:#facc15;
+}
+
+.coin-stats{
+
+    display:flex;
+
+    gap:20px;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+}
+
+.coin-box{
+
+    background:#111827;
+
+    padding:15px 25px;
+
+    border-radius:18px;
+
+    font-size:24px;
+}
+
+.game-area{
+
+    width:900px;
+
+    height:500px;
+
+    background:#111827;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    border:2px solid #374151;
+}
+
+.fall-coin{
+
+    position:absolute;
+
+    font-size:35px;
+
+    cursor:pointer;
+
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-60px);
+    }
+
+    to{
+        transform:translateY(580px);
+    }
+
+}
+
+.close{
+
+    margin-top:20px;
+
+    background:#ef4444;
+
+    color:white;
+}
+
+@media(max-width:900px){
+
+    .board{
+        grid-template-columns:1fr;
+    }
+
+    .game-area{
+        width:95%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+
+        <div class="logo">
+            ✨ Lucky Critters
+        </div>
+
+        <div class="stats">
+
+            <div class="card-info">
+                💰 Coins: <span id="money">100</span>
+            </div>
+
+            <div class="card-info">
+                ⚡ Energy: <span id="energy">100</span>
+            </div>
+
+            <div class="card-info">
+                🏆 Rank: <span id="rank">Bronze</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="buttons">
+
+        <button class="play" onclick="startGame()">
+            🎲 Start Spin
+        </button>
+
+        <button class="coin" onclick="openCoinGame()">
+            🪙 Coin Catch
+        </button>
+
+        <button class="reset" onclick="resetGame()">
+            🔄 Restart
+        </button>
+
+    </div>
+
+    <div class="result" id="result">
+
+        <h2>🎉 Welcome</h2>
+
+        Chọn linh vật yêu thích để bắt đầu!
+
+    </div>
+
+    <div class="history">
+
+        <h3>📜 Activity</h3>
+
+        <div id="history"></div>
+
+    </div>
+
+</div>
+
+<!-- MINI GAME -->
+
+<div class="coin-game" id="coinGame">
+
+    <div class="coin-title">
+        🪙 Coin Catch
+    </div>
+
+    <div class="coin-stats">
+
+        <div class="coin-box">
+            ⏳ <span id="coinTime">30</span>s
+        </div>
+
+        <div class="coin-box">
+            💰 <span id="coinEarn">0</span>/30
+        </div>
+
+    </div>
+
+    <div class="game-area" id="gameArea"></div>
+
+    <button class="close" onclick="closeCoinGame()">
+        ❌ Close
+    </button>
+
+</div>
+
+<script>
+
+const animals = [
+
+    {name:"Pear",emoji:"🍐"},
+    {name:"Crab",emoji:"🦀"},
+    {name:"Shrimp",emoji:"🦐"},
+    {name:"Fish",emoji:"🐟"},
+    {name:"Chicken",emoji:"🐔"},
+    {name:"Deer",emoji:"🦌"}
+
+];
+
+const board = document.getElementById("board");
+
+animals.forEach(a=>{
+
+    board.innerHTML += `
+
+    <div class="card">
+
+        <div class="emoji">${a.emoji}</div>
+
+        <div class="name">${a.name}</div>
+
+        <div class="bet">
+
+            <input
+            type="number"
+            min="0"
+            id="${a.name}"
+            placeholder="Choose coins"
+            />
+
+        </div>
+
+    </div>
+
+    `;
+
+});
+
+let money = 100;
+let energy = 100;
+
+function updateUI(){
+
+    document.getElementById("money").innerText = money;
+
+    document.getElementById("energy").innerText = energy;
+
+    let rank = "Bronze";
+
+    if(money >= 500) rank = "Silver";
+
+    if(money >= 2000) rank = "Gold";
+
+    if(money >= 10000) rank = "Diamond";
+
+    document.getElementById("rank").innerText = rank;
+
+}
+
+function resetGame(){
+
+    money = 100;
+
+    energy = 100;
+
+    updateUI();
+
+}
+
+function startGame(){
+
+    if(energy < 5){
+
+        alert("⚡ Not enough energy!");
+
+        return;
+
+    }
+
+    let total = 0;
+
+    const bets = {};
+
+    animals.forEach(a=>{
+
+        const value = Number(
+            document.getElementById(a.name).value || 0
+        );
+
+        bets[a.name] = value;
+
+        total += value;
+
+    });
+
+    if(total <= 0){
+
+        alert("🎮 Choose your critters!");
+
+        return;
+
+    }
+
+    if(total > money){
+
+        alert("💰 Not enough coins!");
+
+        return;
+
+    }
+
+    energy -= 5;
+
+    money -= total;
+
+    const dices = [];
+
+    for(let i=0;i<3;i++){
+
+        dices.push(
+            animals[
+                Math.floor(Math.random()*animals.length)
+            ]
+        );
+
+    }
+
+    let reward = 0;
+
+    dices.forEach(d=>{
+
+        if(bets[d.name]){
+
+            reward += bets[d.name] * 2;
+
+        }
+
+    });
+
+    if(Math.random() < 0.01){
+
+        reward *= 10;
+
+    }
+
+    money += reward;
+
+    updateUI();
+
+    const result = document.getElementById("result");
+
+    result.innerHTML = `
+
+    <h2>🎲 Spin Result</h2>
+
+    <div class="dice">
+        ${dices[0].emoji}
+        ${dices[1].emoji}
+        ${dices[2].emoji}
+    </div>
+
+    ${
+        reward > 0
+        ?
+        `<div class="reward">
+            🎉 Reward +${reward}
+        </div>`
+        :
+        `<div class="try">
+            😄 Try Again
+        </div>`
+    }
+
+    `;
+
+    const history = document.createElement("div");
+
+    history.className = "history-item";
+
+    history.innerHTML = `
+
+    ${dices[0].emoji}
+    ${dices[1].emoji}
+    ${dices[2].emoji}
+
+    |
+
+    ${
+        reward > 0
+        ?
+        "+" + reward
+        :
+        "Try Again"
+    }
+
+    `;
+
+    document
+    .getElementById("history")
+    .prepend(history);
+
+}
+
+/* COIN GAME */
+
+let coinCooldown = false;
+
+let earned = 0;
+
+let coinTime = 30;
+
+let spawn;
+
+let timer;
+
+function openCoinGame(){
+
+    if(coinCooldown){
+
+        alert("⏳ Wait 60 seconds!");
+
+        return;
+
+    }
+
+    document
+    .getElementById("coinGame")
+    .style.display = "flex";
+
+    startCoinGame();
+
+}
+
+function closeCoinGame(){
+
+    document
+    .getElementById("coinGame")
+    .style.display = "none";
+
+}
+
+function startCoinGame(){
+
+    earned = 0;
+
+    coinTime = 30;
+
+    document
+    .getElementById("coinEarn")
+    .innerText = earned;
+
+    document
+    .getElementById("coinTime")
+    .innerText = coinTime;
+
+    clearInterval(spawn);
+
+    clearInterval(timer);
+
+    spawn = setInterval(createCoin,350);
+
+    timer = setInterval(()=>{
+
+        coinTime--;
+
+        document
+        .getElementById("coinTime")
+        .innerText = coinTime;
+
+        if(coinTime <= 0){
+
+            clearInterval(spawn);
+
+            clearInterval(timer);
+
+            money += earned;
+
+            updateUI();
+
+            alert(
+                "🎉 You earned " +
+                earned +
+                " coins!"
+            );
+
+            coinCooldown = true;
+
+            setTimeout(()=>{
+
+                coinCooldown = false;
+
+            },60000);
+
+        }
+
+    },1000);
+
+}
+
+function createCoin(){
+
+    if(earned >= 30) return;
+
+    const coin = document.createElement("div");
+
+    coin.className = "fall-coin";
+
+    coin.innerHTML = "🪙";
+
+    coin.style.left =
+        Math.random()*850 + "px";
+
+    coin.style.animationDuration =
+        (Math.random()*2+2)+"s";
+
+    document
+    .getElementById("gameArea")
+    .appendChild(coin);
+
+    const remove = setTimeout(()=>{
+
+        coin.remove();
+
+    },4000);
+
+    coin.addEventListener("click",()=>{
+
+        if(earned >= 30) return;
+
+        earned += 1;
+
+        document
+        .getElementById("coinEarn")
+        .innerText = earned;
+
+        coin.remove();
+
+        clearTimeout(remove);
+
+    });
+
+}
+
+updateUI();
+
+</script>
+
+</body>
+</html>
